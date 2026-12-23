@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A tree for you</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Vazirmatn:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#14213d;--snow:#eef3fb;--pine:#2f6b57;--pine2:#3d8069;--gold:#ffd37a;--berry:#c8506a;--paper:#fbf6ec;--ink:#2b2a33;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--snow);font-family:Fraunces,Georgia,serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+main{max-width:440px;margin:auto;padding:28px 16px 40px}
+h1{font-weight:600;font-size:2rem;margin:0 0 6px}
+p{margin:6px 0;line-height:1.6}
+svg{width:100%;height:auto;display:block}
+.orn,#star{cursor:pointer}
+.orn:focus-visible circle,#star:focus-visible{stroke:#fff;stroke-width:3;outline:none}
+.light{fill:#ffffff30;transition:fill .8s}
+.light.on{fill:var(--gold);filter:drop-shadow(0 0 4px var(--gold))}
+#star{fill:#ffffff40}
+#star.on{fill:var(--gold);filter:drop-shadow(0 0 12px var(--gold))}
+.gifts{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:8px}
+.gift{position:relative;border:0;border-radius:6px;min-height:84px;padding:12px;font:600 1rem Fraunces,serif;color:#fff;background:var(--berry);cursor:pointer}
+.gift:nth-child(2){background:#4b6cb7}.gift:nth-child(3){background:#8a5a9e}.gift:nth-child(4){background:var(--pine)}
+.gift::before{content:"🎀";position:absolute;top:-14px;left:0;right:0}
+dialog{width:min(92vw,400px);max-height:80vh;border:0;border-radius:12px;padding:24px;background:var(--paper);color:var(--ink);z-index:5}
+dialog::backdrop{background:#0009}
+dialog h2{margin:0 0 12px;font-size:1.25rem}
+.fa{direction:rtl;text-align:right;font-family:Vazirmatn,Tahoma,sans-serif;font-weight:300;line-height:2.1;white-space:pre-line}
+dialog a{color:var(--berry)}
+.close{margin-top:16px;border:0;border-radius:20px;padding:8px 22px;background:var(--ink);color:#fff;font:inherit;cursor:pointer}
+ul{list-style:none;padding:0;line-height:2}
+body{background:linear-gradient(#211d3a,#4b3a60 60%,#8a5f7d) fixed;font-family:Gaegu,cursive;font-size:1.2rem}
+h1{font-size:2.4rem;color:#ffd9e2}h2{font-weight:400}
+.gifts{gap:26px 16px}
+.gifts .gift{font:700 1.25rem Gaegu,cursive;color:#3a2c4a;border-radius:14px;min-height:92px;padding:12px 8px 12px 24%;background-image:linear-gradient(90deg,transparent 12%,#fffa 12% 19%,transparent 19%)}
+.gift:nth-child(1){background-color:#f4a9bd}.gift:nth-child(2){background-color:#b9cdf5}.gift:nth-child(3){background-color:#d7bdf0}.gift:nth-child(4){background-color:#bfdcc8}
+.gift::before{left:15.5%;right:auto;transform:translateX(-50%);font-size:1.4rem}
+dialog{border-radius:24px;border:2px dashed #f4a9bd;outline:8px solid var(--paper)}
+.close{font-family:Gaegu,cursive;background:#4b3a60}
+.red{fill:none;stroke:#d92d45;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;animation:draw 2.5s ease both}
+.heart{animation:show .8s 2.3s both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes show{from{opacity:0}to{opacity:1}}
+.sky{background:#1d1b3a;border-radius:16px}.s{cursor:pointer}.dot{fill:#ffffff80}
+.s.lit .dot{fill:#ffd37a;stroke:#ffd37a;stroke-width:3;filter:drop-shadow(0 0 5px #ffd37a)}
+.s.no .dot{animation:blink .6s}@keyframes blink{50%{fill:#fff;opacity:.1}}
+.moon{fill:#ffffff30;transition:1.5s}.line{opacity:0;transition:1.5s}.msg{visibility:hidden;text-align:center}
+.done .moon{fill:#fff1c9;filter:drop-shadow(0 0 10px #fff1c9)}.done .line{opacity:.6}.done .msg{visibility:visible}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+<h1>Happy birthday, Lunache</h1>
+<p>Christmas can wait. Today is yours first.<br>Tap each ornament to light up the tree.</p>
+<svg viewBox="0 0 300 350" id="tree">
+<path d="M40 22a22 22 0 1 0 24 34a19 19 0 0 1-24-34z" fill="#fff1c9"/>
+<g fill="#fff" font-size="16"><text x="240" y="45">✦</text><text x="265" y="120">✧</text><text x="30" y="150">✧</text></g>
+<rect x="130" y="308" width="40" height="36" rx="8" fill="#a9745f"/>
+<path d="M150 145L282 302Q256 326 229 308Q203 328 176 310Q150 330 124 310Q97 328 71 308Q44 326 18 302Z" fill="#5f8f7b"/>
+<path d="M150 85L248 216Q224 236 199 220Q175 238 150 222Q125 238 101 220Q76 236 52 216Z" fill="#74a38d"/>
+<path d="M150 40L218 132Q201 148 184 135Q167 150 150 137Q133 150 116 135Q99 148 82 132Z" fill="#8bb8a1"/>
+<g fill="none" stroke="#fff6e8" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 8"><path d="M108 105Q150 135 192 105"/><path d="M80 185Q150 230 220 185"/><path d="M48 270Q150 320 252 270"/></g>
+<g font-size="17" text-anchor="middle"><text x="150" y="72">🎀</text><text x="112" y="215">🎀</text><text x="182" y="265">🎀</text></g>
+<path id="star" tabindex="0" role="button" aria-label="The star" d="M150 8l9 20 22 2-17 15 5 22-19-12-19 12 5-22-17-15 22-2z"/>
+</svg>
+<p id="count" aria-live="polite"></p>
+<h2>Under the tree</h2>
+<div class="gifts" id="gifts"></div>
+</main>
+<dialog id="box"><h2 id="title"></h2><div id="body"></div><button class="close" onclick="box.close()">Close</button></dialog>
+<script>
+const soon='<p class="fa">این نامه هنوز داره نوشته می‌شه… 🤍</p>';
+const fa=t=>'<p class="fa">'+t+'</p>';
+const letters=[
+['When I knew you were different',fa(`اولین باری که فهمیدم برام با همه فرق داری، همون روزای اول بود؛ وقتی دیدم توی تمام زندگیم کسی مثل تو ندیدم و مطمئن شدم هیچ‌وقت قرار نیست تکرار بشی. حسی که بهم می‌دادی خیلی خاص و تازه بود… و راستش حسابی گیجم می‌کرد.
+
+فکرشم نمی‌کردم بهم شانس بدی توی زندگیت باشم، کنارت زندگی کردن رو یاد بگیرم و بفهمم آدم هیچ‌وقت نمی‌دونه تا کجا می‌تونه عاشق یه نفر بشه.
+
+تک‌تک حرفات، رفتارات، کارات… هیچ‌کس مثل تو نیست. همه تکرارین و تو اون تک الماسی که جایی پیداش کردم که حتی فکرشم نمی‌کردم.`)],
+['Little things I remember',fa(`وقتایی که یهویی توی صفحه‌ی چت خوابت می‌بره.
+شبایی که تا صبح بیدار می‌مونیم و کلی آهنگ گوش می‌دیم.
+و شبایی که به آسمون نگاه می‌کنی تا خودت رو اون بالا ببینی.`)],
+['Your voice and your laugh',fa(`شنیدن صدات، همین به تنهایی، بهم انرژی‌ای می‌ده که هیچ چیز دیگه‌ای نمی‌تونه.
+
+امیدوارم همیشه بتونم بخندونمت تا صدای قشنگ خنده‌هات هیچ‌وقت قطع نشه.`)],
+['Why I’m proud of you',fa(`به اون مغز بزرگت، تلاش کردنت، سخت‌کوشی‌هات، اون قلب بزرگت و تک‌تک استعدادهات افتخار می‌کنم.
+
+هیچ‌کس به گرد پاتم نمی‌رسه، ماه کوچولو.`)],
+['You, in one word',fa(`غیرممکنه. تو مجموعه‌ای از بهترین‌هایی و هیچ کلمه‌ای نمی‌تونه توصیفت کنه.
+
+ولی اگه قرار باشه فقط یه کلمه رو انتخاب کنم، اولین چیزی که به ذهنم میاد اینه: «بی‌نقص»`)],
+['My wish for your new year',fa(`امیدوارم امسال برات سال بهتری باشه، با خودت مهربون‌تر باشی و یادت نره که ما کنار هم از پس هر کاری برمیایم.
+
+عاشقتم دختر کوچولوی من.`)]];
+const list=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+function sky(){
+const heart=[[150,105],[175,80],[210,75],[238,100],[232,140],[195,180],[150,220],[105,180],[68,140],[62,100],[90,75],[125,80]];
+const rest=[[80,30],[140,35],[220,30],[275,55],[35,130],[270,130],[110,125],[185,125],[150,160],[40,210],[90,240],[215,235],[270,200],[150,265],[60,270],[245,270],[130,185]];
+const dot=h=>([x,y])=>`<g class="s" tabindex="0" data-h="${h}"><circle cx="${x}" cy="${y}" r="13" fill="transparent"/><circle class="dot" cx="${x}" cy="${y}" r="3.5"/></g>`;
+return `<div id="sky"><p>Touch the stars. Only some of them will stay lit.</p><svg class="sky" viewBox="0 0 300 290"><path class="moon" d="M28 14a18 18 0 1 0 22 28a15 15 0 0 1-22-28z"/><polygon class="line" points="${heart.join(' ')}" fill="none" stroke="#ffd37a"/>${heart.map(dot(1)).join('')}${rest.map(dot(0)).join('')}</svg><p class="fa msg">تو به آسمون نگاه می‌کنی تا ماه و ببینی؛ من نگاه می‌کنم تا تو رو پیدا کنم.</p></div>`}
+const gifts=[
+['Our theme songs','Cigarettes After Sex, the sound of us'+list(['Sesame Syrup',"You’re All I Want",'Neon Moon','Young & Dumb','Heavenly',"Don’t Let Me Go",'Keep On Loving You','Cry','Holding You, Holding Me','Sweet','K.','Touch','Sunsetz','Apocalypse','Baby Blue Movie','Truly','Kiss It Off Me','Hideaway',"Nothing’s Gonna Hurt You Baby",'Starry Eyes','Stop Waiting'])],
+['Lunache’s sky',sky()],
+['For hard days','Songs that can hold you, or make you dance'+list(['28','D-Day','Life Goes On','People','People Pt. 2','Snooze','Moonlight','So Far Away','Matilda','Moonchild',"Ain’t in LA",'Strangers','Like Crazy','Oghyanus','Coming Up Roses','Sun','As It Was','Sailor Song','Normal','Beanie','About You'])],
+['Our map','<svg viewBox="0 0 300 150"><path class="red" pathLength="1" d="M40 112C90 112 115 122 150 100C110 80 115 45 135 45Q150 45 150 62"/><path class="red" pathLength="1" d="M260 112C210 112 185 122 150 100C190 80 185 45 165 45Q150 45 150 62"/><path class="heart" d="M150 100C110 80 115 45 135 45Q150 45 150 62Q150 45 165 45C185 45 190 80 150 100Z" fill="#d92d45"/><circle cx="40" cy="112" r="6" fill="#d92d45"/><circle cx="260" cy="112" r="6" fill="#d92d45"/><text x="45" y="138" text-anchor="middle">Kurdistan</text><text x="255" y="138" text-anchor="middle">Tehran</text></svg><p lang="fr"><i>« L’absence est à l’amour ce qu’est au feu le vent ;<br>il éteint le petit, il allume le grand. »</i><br>Bussy-Rabutin</p><p>Distance is to love what wind is to fire: it puts out a small one and feeds a great one.</p>']];
+const box=document.getElementById('box'),tree=document.getElementById('tree'),star=document.getElementById('star');
+const read=new Set();
+function show(t,h){document.getElementById('title').textContent=t;document.getElementById('body').innerHTML=h;box.showModal()}
+function add(tag,attrs,parent=tree){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+function press(e,f){e.addEventListener('click',f);e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();f()}})}
+const lights=[[128,100],[170,115],[150,75],[110,125],[190,128],[150,132],[95,200],[135,175],[180,190],[210,212],[120,215],[165,215],[55,295],[100,260],[150,285],[200,265],[245,295],[175,245]].map(([x,y])=>add('circle',{cx:x,cy:y,r:4,class:'light'}));
+function update(){lights.forEach((l,i)=>l.classList.toggle('on',i<read.size*3));const all=read.size===6;star.classList.toggle('on',all);document.getElementById('count').textContent=all?'The tree is glowing. Now tap the star.':read.size+' of 6 letters opened'}
+[[150,103],[120,165],[188,163],[85,275],[150,245],[218,278]].forEach(([x,y],i)=>{const g=add('g',{class:'orn',tabindex:0,role:'button','aria-label':letters[i][0]});add('circle',{cx:x,cy:y,r:17,fill:['#f4a9bd','#ffe3a3','#b9cdf5','#d7bdf0','#ffc4a8','#fbf6ec'][i]},g);add('text',{x,y:y+7,'text-anchor':'middle','font-size':22,fill:'#3a2c4a'},g).textContent='♡';press(g,()=>{read.add(i);update();show(...letters[i])})});
+press(star,()=>show(read.size===6?'One last thing':'Not yet',read.size===6?fa('تولدت مبارکمون باشه نور چشمم. تولد تو، توی سردترین شبای سال قلب من رو گرم می‌کنه؛ و مهم نیست همه‌چیز چقدر سخت و ناراحت‌کننده باشه، روز تولد تو میاد تا دریچه‌ی نوری باشه تو آسمون تاریک شبامون. 🤍'):'<p>Open all six letters first.</p>'));
+gifts.forEach(([t,h])=>{const b=document.createElement('button');b.className='gift';b.textContent=t;b.onclick=()=>show(t,h);document.getElementById('gifts').appendChild(b)});
+update();
+function tap(e){const s=e.target.closest('.s');if(!s)return;if(s.dataset.h==='1')s.classList.add('lit');else{s.classList.remove('no');s.getBoundingClientRect();s.classList.add('no')}const k=document.getElementById('sky');if(k.querySelectorAll('.lit').length===12)k.classList.add('done')}
+box.addEventListener('click',tap);box.addEventListener('keydown',e=>{if(e.key==='Enter')tap(e)});
+const c=document.getElementById('snow'),x=c.getContext('2d');
+const flakes=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+1,s:Math.random()*.0012+.0005}));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function snow(){if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerWidth;c.height=innerHeight}x.clearRect(0,0,c.width,c.height);x.fillStyle='#ffffffb0';for(const f of flakes){f.y=(f.y+f.s)%1;x.beginPath();x.arc(f.x*c.width+Math.sin(f.y*20)*8,f.y*c.height,f.r,0,7);x.fill()}if(!still)requestAnimationFrame(snow)}
+snow();
+</script>
+</body>
+</html>
